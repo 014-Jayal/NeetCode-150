@@ -24,6 +24,7 @@ class Solution:
             return False
         
         countS, countT = {}, {}
+        #dictionary
 
         for i in range(len(s)):
             countS[s[i]] = 1 + countS.get(s[i], 0)
