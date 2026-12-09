@@ -30,3 +30,50 @@ class Solution:
         if (target-num in hashmap):
             return[hashmap[target-num],i]
         hashmap[num]=i
+
+--------------------------------------------------------------------------------
+
+#Extra - two pointer approach
+class Solution:
+    def two_sum(self, nums: list[int], target: int) -> list[int]:
+        n = len(nums)
+ 
+        # A pair requires two different indices.
+        if n < 2:
+            return []
+ 
+        # Keep each value with its original index
+        # because sorting changes array positions.
+        value_index_pairs = [
+            (nums[index], index) for index in range(n)
+        ]
+ 
+        value_index_pairs.sort()
+ 
+        left = 0
+        right = n - 1
+ 
+        while left < right:
+            current_sum = (
+                value_index_pairs[left][0]
+                + value_index_pairs[right][0]
+            )
+ 
+            # The stored indices belong to the original array.
+            if current_sum == target:
+                return [
+                    value_index_pairs[left][1],
+                    value_index_pairs[right][1],
+                ]
+ 
+            # A smaller sum needs a larger value from the left.
+            if current_sum < target:
+                left += 1
+ 
+            # A larger sum needs a smaller value from the right.
+            else:
+                right -= 1
+ 
+        # No valid pair exists.
+        return []
+ 
